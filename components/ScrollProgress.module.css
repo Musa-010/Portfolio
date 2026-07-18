@@ -1,0 +1,20 @@
+.track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 110;
+  background: transparent;
+  pointer-events: none;
+}
+
+.bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #ffe8cf, var(--amber), #ff6b1a);
+  box-shadow: 0 0 12px rgba(255, 154, 60, 0.55);
+  will-change: transform;
+}

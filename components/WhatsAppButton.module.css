@@ -1,0 +1,84 @@
+.button {
+  position: fixed;
+  z-index: 90;
+  right: clamp(1.25rem, 4vw, 2.5rem);
+  bottom: clamp(1.5rem, 5vh, 2.5rem);
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  color: #eafff2;
+  background: linear-gradient(140deg, #2bd366, #128c4b);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.45),
+    0 0 32px rgba(37, 211, 102, 0.25);
+
+  /* hidden state */
+  opacity: 0;
+  transform: translateY(24px) scale(0.85);
+  pointer-events: none;
+  transition:
+    opacity 0.6s var(--ease-cinematic),
+    transform 0.6s var(--ease-cinematic),
+    box-shadow 0.5s var(--ease-cinematic);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.button:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.5),
+    0 0 48px rgba(37, 211, 102, 0.45);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.button:focus-visible {
+  outline: 2px solid #2bd366;
+  outline-offset: 3px;
+}
+
+/* gentle attention pulse behind the icon */
+.visible::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.35);
+  z-index: -1;
+  animation: waPulse 2.6s var(--ease-cinematic) infinite;
+}
+
+@keyframes waPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .button {
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visible::before {
+    animation: none;
+  }
+}

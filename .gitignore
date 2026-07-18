@@ -24,6 +24,12 @@
 .DS_Store
 *.pem
 
+# local agent/editor config
+/.claude
+
+# unused 22MB 4K master — site serves the compressed 1080p/720p variants
+/public/video/hero.mp4
+
 # debug
 npm-debug.log*
 yarn-debug.log*
