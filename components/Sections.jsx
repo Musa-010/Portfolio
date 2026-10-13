@@ -1,3 +1,9 @@
+import { ImageZoom } from "@/components/ui/image-zoom";
+import DeafAlertGallery from "./DeafAlertGallery";
+import BeamWordmarkFooter from "@/components/ui/beam-wordmark-footer";
+import { ScrollWordReveal } from "@/components/ui/motion-scroll-word-reveal";
+import { GlowCard } from "@/components/ui/spotlight-card";
+import { FlowButton } from "@/components/ui/flow-button";
 import Reveal from "./Reveal";
 import Image from "next/image";
 import { SITE } from "@/lib/site";
@@ -16,16 +22,16 @@ const STATS = [
 
 const WORK_STYLE = [
   {
-    title: "Async-friendly",
-    desc: "Clear written updates, recorded demos — no meeting required to know where things stand.",
+    title: "Clear communication",
+    desc: "I share clear updates and recorded demos so you always know how your project is progressing.",
   },
   {
     title: "Weekly demos",
-    desc: "You see working software every week, not a big reveal at the end.",
+    desc: "You can review working software each week and share feedback as we build.",
   },
   {
-    title: "AI-accelerated",
-    desc: "Claude Code, Copilot & Cursor in the loop — senior-level output at startup speed.",
+    title: "Thoughtful use of AI",
+    desc: "I use AI tools to support development, with careful review and testing of the final work.",
   },
 ];
 
@@ -33,67 +39,68 @@ export function About() {
   return (
     <section id="about" className={styles.section}>
       <div className={styles.inner}>
-        <Reveal>
+        <div>
           <p className={styles.tagline}>About Me</p>
-          <h2 className={styles.title}>
-            Engineering apps &amp; automations that <em>actually ship</em>.
-          </h2>
-        </Reveal>
+          <ScrollWordReveal className={styles.title} text="Good software starts with understanding people." />
+        </div>
 
         <div className={styles.aboutGrid}>
-          <Reveal className={styles.aboutBody}>
-            <p>
+          <div className={styles.aboutBody}>
+            <ScrollWordReveal as="p">
               I&apos;m a <strong>Computer Science graduate</strong> from COMSATS
-              University Islamabad, specializing in{" "}
-              <strong>Flutter mobile development</strong> and{" "}
-              <strong>n8n automation workflows</strong>. I build cross-platform
-              applications with scalable architectures — from blockchain-backed
-              crowdfunding platforms to AI-powered accessibility tools.
-            </p>
-            <p>
-              I work AI-first: leveraging <strong>Claude Code, Copilot, and
-              Cursor</strong> to compress development cycles without
-              compromising quality. My automation pipelines have processed
-              thousands of documents, validated leads at scale, and connected
-              voice AI to enterprise systems — saving clients hundreds of
-              manual hours.
-            </p>
-            <p>
-              If you need a mobile app, an intelligent workflow, or both talking
-              to each other — that&apos;s exactly where I do my best work.
-            </p>
+              University Islamabad, focused on <strong>Flutter mobile development</strong>{" "}
+              and <strong>n8n automation</strong>. I build apps that are easy to use
+              and workflows that take repetitive tasks off people&apos;s hands.
+              My projects include a blockchain crowdfunding platform and an
+              accessibility app that uses AI to recognise sounds.
+            </ScrollWordReveal>
+            <ScrollWordReveal as="p">
+              My automation work includes processing thousands of PDF documents,
+              verifying contact data and connecting voice assistants to business
+              systems. These workflows have helped clients save hundreds of hours
+              of manual work. I also use <strong>Claude Code, Copilot and Cursor</strong>{" "}
+              in my development process, alongside code review and testing.
+            </ScrollWordReveal>
+            <ScrollWordReveal as="p">
+              I like to start by understanding how people work and what they need
+              from the software. Whether you need a mobile app, an automated
+              workflow or a way to connect the two, I can help turn your idea into
+              a practical solution that fits your day to day work.
+            </ScrollWordReveal>
 
             <div className={styles.workStyle}>
               {WORK_STYLE.map((item) => (
                 <div key={item.title} className={styles.workStyleItem}>
                   <h4 className={styles.workStyleTitle}>{item.title}</h4>
-                  <p className={styles.workStyleDesc}>{item.desc}</p>
+                  <ScrollWordReveal as="p" className={styles.workStyleDesc} text={item.desc} />
                 </div>
               ))}
             </div>
-          </Reveal>
+          </div>
 
           <div className={styles.aboutSide}>
             <Reveal className={styles.portraitWrap} y={36}>
+              <ImageZoom>
               <Image
-                src="/images/portrait.jpg"
-                alt="Musa Khan at his desk"
-                width={900}
-                height={506}
+                src="/images/musa-khan-portrait-new.jpg"
+                alt="Musa Khan wearing a navy suit"
+                width={1495}
+                height={2048}
                 className={styles.portrait}
-                sizes="(max-width: 768px) 100vw, 40vw"
+                sizes="(max-width: 400px) 80vw, 320px"
               />
+              </ImageZoom>
               <span className={styles.portraitBadge}>
-                That&apos;s me — well, my digital twin
+                Musa Khan
               </span>
             </Reveal>
 
             <Reveal className={styles.statGrid} stagger={0.12}>
               {STATS.map((stat) => (
-                <div key={stat.label} className={styles.statCard}>
+                <GlowCard key={stat.label} className={styles.statCard}>
                   <div className={styles.statValue}>{stat.value}</div>
                   <div className={styles.statLabel}>{stat.label}</div>
-                </div>
+                </GlowCard>
               ))}
             </Reveal>
           </div>
@@ -108,23 +115,30 @@ export function About() {
 ================================================================= */
 
 const MARQUEE = [
-  "Flutter", "React Native", "Next.js", "n8n", "Claude Code", "TypeScript",
-  "Node.js", "MongoDB", "Solidity", "Firebase", "Supabase", "VAPI", "AWS",
+  "Flutter",
+  "React Native",
+  "Next.js",
+  "n8n",
+  "Claude Code",
+  "TypeScript",
+  "Node.js",
+  "MongoDB",
+  "Solidity",
+  "Firebase",
+  "Supabase",
+  "VAPI",
+  "AWS",
 ];
 
 export function TechMarquee() {
   return (
-    <div className={styles.marquee} aria-hidden="true">
-      <div className={styles.marqueeTrack}>
-        {[0, 1].map((copy) => (
-          <div key={copy} className={styles.marqueeGroup}>
-            {MARQUEE.map((item) => (
-              <span key={item} className={styles.marqueeItem}>
-                {item}
-                <span className={styles.marqueeDot}>✦</span>
-              </span>
-            ))}
-          </div>
+    <div className={styles.marquee}>
+      <span className={styles.marqueeLabel}>Tools I work with</span>
+      <div className={styles.marqueeGroup}>
+        {MARQUEE.map((item) => (
+          <span key={item} className={styles.marqueeItem}>
+            {item}
+          </span>
         ))}
       </div>
     </div>
@@ -183,27 +197,25 @@ export function Services() {
   return (
     <section id="services" className={`${styles.section} ${styles.sectionAlt}`}>
       <div className={styles.inner}>
-        <Reveal>
+        <div>
           <p className={styles.tagline}>Services</p>
-          <h2 className={styles.title}>
-            What I can <em>build for you</em>.
-          </h2>
-        </Reveal>
+          <ScrollWordReveal className={styles.title} text="From an idea to something useful." />
+        </div>
 
         <Reveal className={styles.serviceGrid} stagger={0.14}>
           {SERVICES.map((service) => (
-            <div key={service.name} className={styles.serviceCard}>
+            <GlowCard key={service.name} className={styles.serviceCard}>
               <div className={styles.serviceIcon} aria-hidden="true">
                 {service.icon}
               </div>
               <h3 className={styles.serviceName}>{service.name}</h3>
-              <p className={styles.serviceDesc}>{service.desc}</p>
+              <ScrollWordReveal as="p" className={styles.serviceDesc} text={service.desc} />
               <ul className={styles.servicePoints}>
                 {service.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
-            </div>
+            </GlowCard>
           ))}
         </Reveal>
 
@@ -212,7 +224,7 @@ export function Services() {
             <div key={item.step} className={styles.processStep}>
               <span className={styles.processNumber}>{item.step}</span>
               <h4 className={styles.processName}>{item.name}</h4>
-              <p className={styles.processDesc}>{item.desc}</p>
+              <ScrollWordReveal as="p" className={styles.processDesc} text={item.desc} />
             </div>
           ))}
         </Reveal>
@@ -235,7 +247,7 @@ const PROJECTS = [
     highlight: "3 smart contracts · 9 screens · fully decentralized",
     tags: ["React Native", "Solidity", "ethers.js", "IPFS", "MongoDB"],
     wide: true,
-    repo: "", // TODO: push repo to GitHub, then link it here
+    repo: "https://github.com/Musa-010/funderr",
     demo: "",
     caseStudy: "",
   },
@@ -307,45 +319,83 @@ function ProjectLinks({ project }) {
   );
 }
 
+const FLOWS = [
+  ["Campaign", "Smart contract", "Contribution"],
+  ["Sound", "On-device AI", "Alert"],
+  ["Profile data", "Verification", "Contact list"],
+  ["PDF documents", "AI + OCR", "CRM"],
+  ["Voice", "VAPI + n8n", "SharePoint"],
+];
+
+function ProjectPreview({ index }) {
+  if (index === 1) return <DeafAlertGallery className={styles.projectVisual} />;
+  return (
+    <GlowCard glowColor={index % 2 === 0 ? "green" : "orange"} className={`${styles.projectVisual} ${styles[`visual${index}`]}`}>
+      <span className={styles.visualLabel}>How it works</span>
+      {index === 0 && (
+        <div data-project-art className={styles.contractMark} aria-hidden="true">
+          f.
+        </div>
+      )}
+      {index > 1 && (
+        <div data-project-art className={styles.flowSymbol} aria-hidden="true">
+          {index === 2 ? "↗" : index === 3 ? "{ }" : "∿"}
+        </div>
+      )}
+      <div className={styles.flow}>
+        {FLOWS[index].map((step, i) => (
+          <span key={step}>
+            {i > 0 && <b aria-hidden="true">→</b>}
+            {step}
+          </span>
+        ))}
+      </div>
+      <span className={styles.visualCaption}>Workflow illustration</span>
+    </GlowCard>
+  );
+}
+
 export function Projects() {
   return (
     <section id="projects" className={styles.section}>
       <div className={styles.inner}>
-        <Reveal>
+        <div>
           <p className={styles.tagline}>Selected Work</p>
-          <h2 className={styles.title}>
-            Projects where craft meets <em>impact</em>.
-          </h2>
-        </Reveal>
+          <ScrollWordReveal className={styles.title} text="A few things I’ve built." />
+        </div>
 
-        <Reveal className={styles.projectGrid} stagger={0.14} y={56}>
+        <div className={styles.projectGrid}>
           {PROJECTS.map((project, i) => (
-            <article
+            <Reveal
+              as="article"
+              variant="project"
+              y={24}
+              duration={0.8}
               key={project.name}
               className={`${styles.projectCard} ${
                 project.wide ? styles.projectCardWide : ""
               }`}
             >
-              <div className={styles.projectIndex}>
-                {String(i + 1).padStart(2, "0")}
+              <ProjectPreview index={i} />
+              <div className={styles.projectDetails}>
+                <h3 className={styles.projectName}>{project.name}</h3>
+                <p className={styles.projectType}>{project.type}</p>
+                <ScrollWordReveal as="p" className={styles.projectDesc} text={project.desc} />
+                <span className={styles.projectHighlight}>
+                  {project.highlight}
+                </span>
+                <div className={styles.tagRow}>
+                  {project.tags.map((tag) => (
+                    <span key={tag} className={styles.tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <ProjectLinks project={project} />
               </div>
-              <h3 className={styles.projectName}>{project.name}</h3>
-              <p className={styles.projectType}>{project.type}</p>
-              <p className={styles.projectDesc}>{project.desc}</p>
-              <span className={styles.projectHighlight}>
-                {project.highlight}
-              </span>
-              <div className={styles.tagRow}>
-                {project.tags.map((tag) => (
-                  <span key={tag} className={styles.tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <ProjectLinks project={project} />
-            </article>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -359,17 +409,38 @@ const SKILLS = [
   {
     icon: "📱",
     name: "Mobile Development",
-    items: ["Flutter", "Dart", "React Native", "Expo", "Cross-platform UI/UX", "State Management"],
+    items: [
+      "Flutter",
+      "Dart",
+      "React Native",
+      "Expo",
+      "Cross-platform UI/UX",
+      "State Management",
+    ],
   },
   {
     icon: "🤖",
     name: "Automation & AI",
-    items: ["n8n", "Claude Code", "GitHub Copilot", "Cursor AI", "Prompt Engineering", "Vapi"],
+    items: [
+      "n8n",
+      "Claude Code",
+      "GitHub Copilot",
+      "Cursor AI",
+      "Prompt Engineering",
+      "Vapi",
+    ],
   },
   {
     icon: "🎨",
     name: "Frontend",
-    items: ["React.js", "Next.js", "JavaScript (ES6+)", "TypeScript", "HTML5 / CSS3", "Tailwind CSS"],
+    items: [
+      "React.js",
+      "Next.js",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "HTML5 / CSS3",
+      "Tailwind CSS",
+    ],
   },
   {
     icon: "⚙️",
@@ -379,7 +450,14 @@ const SKILLS = [
   {
     icon: "🗄️",
     name: "Database",
-    items: ["MongoDB", "PostgreSQL", "MySQL", "Firebase", "Supabase", "Cloudinary"],
+    items: [
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Firebase",
+      "Supabase",
+      "Cloudinary",
+    ],
   },
   {
     icon: "☁️",
@@ -392,16 +470,14 @@ export function Skills() {
   return (
     <section id="skills" className={`${styles.section} ${styles.sectionAlt}`}>
       <div className={styles.inner}>
-        <Reveal>
+        <div>
           <p className={styles.tagline}>Technical Skills</p>
-          <h2 className={styles.title}>
-            A full-stack toolkit, tuned for <em>speed</em>.
-          </h2>
-        </Reveal>
+          <ScrollWordReveal className={styles.title} text="The tools behind the work." />
+        </div>
 
         <Reveal className={styles.skillGrid} stagger={0.1}>
           {SKILLS.map((skill) => (
-            <div key={skill.name} className={styles.skillCard}>
+            <GlowCard key={skill.name} className={styles.skillCard}>
               <div className={styles.skillIcon} aria-hidden="true">
                 {skill.icon}
               </div>
@@ -411,7 +487,7 @@ export function Skills() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-            </div>
+            </GlowCard>
           ))}
         </Reveal>
       </div>
@@ -446,19 +522,17 @@ export function Journey() {
   return (
     <section id="journey" className={styles.section}>
       <div className={styles.inner}>
-        <Reveal>
+        <div>
           <p className={styles.tagline}>Education &amp; Certifications</p>
-          <h2 className={styles.title}>
-            The <em>journey</em> so far.
-          </h2>
-        </Reveal>
+          <ScrollWordReveal className={styles.title} text="Learning by building." />
+        </div>
 
         <Reveal className={styles.timeline} stagger={0.15}>
           {TIMELINE.map((item) => (
             <div key={item.title} className={styles.timelineItem}>
               <p className={styles.timelineDate}>{item.date}</p>
               <h3 className={styles.timelineTitle}>{item.title}</h3>
-              <p className={styles.timelineBody}>{item.body}</p>
+              <ScrollWordReveal as="p" className={styles.timelineBody} text={item.body} />
               {item.link && (
                 <a
                   href={item.link.href}
@@ -485,31 +559,18 @@ export function Contact() {
   return (
     <section id="contact" className={`${styles.section} ${styles.sectionAlt}`}>
       <div className={styles.inner}>
-        <Reveal className={styles.contactWrap}>
+        <Reveal className={styles.contactWrap} stagger={0.08} y={20}>
           <p className={styles.tagline}>Let&apos;s Work Together</p>
-          <h2 className={styles.title}>
-            Have a project in mind? <em>Let&apos;s build it.</em>
-          </h2>
-          <p className={styles.contactBody}>
+          <ScrollWordReveal className={styles.title} text="Let’s make something useful." />
+          <ScrollWordReveal as="p" className={styles.contactBody}>
             Whether it&apos;s a cross-platform mobile app, an AI automation
             workflow, or a full product from idea to launch — I&apos;m currently
             available for freelance projects and full-time opportunities.
-          </p>
+          </ScrollWordReveal>
 
           <div className={styles.contactActions}>
-            <a
-              href={`mailto:${SITE.email}`}
-              className={styles.contactPrimary}
-            >
-              Get In Touch
-            </a>
-            <a
-              href={SITE.resume}
-              download
-              className={styles.contactSecondary}
-            >
-              ⬇ Download CV
-            </a>
+            <FlowButton href={`mailto:${SITE.email}`} tone="dark" text="Get In Touch" />
+            <FlowButton href={SITE.resume} download tone="dark" text="Download CV" />
             <a
               href={SITE.whatsapp}
               target="_blank"
@@ -526,14 +587,11 @@ export function Contact() {
           </p>
 
           <div className={styles.contactMeta}>
-            <a
-              href={`mailto:${SITE.email}`}
-              className={styles.contactMetaItem}
-            >
-              ✉ {SITE.email}
+            <a href={`mailto:${SITE.email}`} className={styles.contactMetaItem}>
+              {SITE.email}
             </a>
             <a href={`tel:${SITE.phone}`} className={styles.contactMetaItem}>
-              ✆ {SITE.phoneDisplay}
+              {SITE.phoneDisplay}
             </a>
             <a
               href={SITE.linkedin}
@@ -541,7 +599,7 @@ export function Contact() {
               rel="noopener noreferrer"
               className={styles.contactMetaItem}
             >
-              in LinkedIn
+              LinkedIn
             </a>
             <a
               href={SITE.github}
@@ -549,7 +607,7 @@ export function Contact() {
               rel="noopener noreferrer"
               className={styles.contactMetaItem}
             >
-              ⌥ GitHub
+              GitHub
             </a>
           </div>
         </Reveal>
@@ -564,25 +622,42 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className={styles.footer}>
-      <p className={styles.footerText}>
-        © {new Date().getFullYear()} Musa Khan — Flutter Developer &amp;
-        Automation Engineer
-      </p>
-      <div className={styles.footerLinks}>
-        <a href="#about" className={styles.footerLink}>
-          About
-        </a>
-        <a href="#projects" className={styles.footerLink}>
-          Projects
-        </a>
-        <a href="#contact" className={styles.footerLink}>
-          Contact
-        </a>
-        <a href="#top" className={styles.footerTop} aria-label="Back to top">
-          ↑ Top
-        </a>
-      </div>
-    </footer>
+    <BeamWordmarkFooter
+      brand="Musa Khan"
+      company="Musa Khan"
+      wordmark="Musa Khan"
+      year={new Date().getFullYear()}
+      background="#242623"
+      ink="#f2f0eb"
+      muted="#b5b8af"
+      accent="#c5b69e"
+      wordTop="#887c69"
+      wordFoot="#343632"
+      fontSans="var(--font-sans), sans-serif"
+      socials={[
+        { label: "GitHub", href: SITE.github, icon: "github" },
+        { label: "LinkedIn", href: SITE.linkedin, icon: "linkedin" },
+        { label: "Facebook", href: "https://www.facebook.com/share/1FCH651xVc/", icon: <path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5A25 25 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /> },
+        { label: "Instagram", href: "https://www.instagram.com/_musakhan1?cplk=MTdtbjZ5NGgycG40bw==", icon: "instagram" },
+      ]}
+      credits={[
+        { label: "Flutter Developer & AI Automation Engineer" },
+        { lead: "Based in ", label: "Pakistan", tail: ". Working worldwide." },
+      ]}
+      columns={[
+        { title: "Explore", links: [
+          { label: "About", href: "#about" },
+          { label: "Services", href: "#services" },
+          { label: "Projects", href: "#projects" },
+          { label: "Back to top", href: "#top" },
+        ] },
+        { title: "Connect", links: [
+          { label: "Get in touch", href: `mailto:${SITE.email}` },
+          { label: "Résumé", href: SITE.resume },
+          { label: "WhatsApp", href: SITE.whatsapp },
+          { label: "Contact", href: "#contact" },
+        ] },
+      ]}
+    />
   );
 }

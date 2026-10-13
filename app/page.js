@@ -1,4 +1,6 @@
+import AutomationFactory from "@/components/AutomationFactory";
 import VideoIntro from "@/components/VideoIntro";
+import HorizonHeroSection from "@/components/ui/horizon-hero-section";
 import Navbar from "@/components/Navbar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -20,9 +22,11 @@ export default function Home() {
       <ScrollProgress />
       <Navbar />
       <VideoIntro />
+      <HorizonHeroSection />
       <TechMarquee />
       <About />
       <Services />
+      <AutomationFactory />
       <Projects />
       <Skills />
       <Journey />

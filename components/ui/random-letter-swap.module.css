@@ -1,0 +1,9 @@
+.link { display: inline-flex; align-items: center; padding-block: 8px; }
+.word { display: inline-flex; line-height: 1.5; }
+.clip { display: inline-block; overflow: hidden; }
+.letter { position: relative; display: block; }
+.copy { position: absolute; top: 100%; left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .letter { transform: none !important; }
+  .copy { visibility: hidden; }
+}

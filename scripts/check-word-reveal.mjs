@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+try {
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error' && /hydrat/i.test(m.text()))errors.push(m.text());});
+ await page.goto('http://localhost:3000');
+ await page.waitForFunction(()=>document.querySelector('h1 [aria-hidden]'));
+ await page.evaluate(()=>document.documentElement.style.scrollBehavior='auto');
+ const title=page.locator('#about h2[data-word-reveal]');
+ const words=title.locator('span > span');
+ assert.equal(await page.locator('h2[data-word-reveal]').count(),6);
+ const top=await title.evaluate(el=>el.getBoundingClientRect().top+scrollY);
+ const scroll=async offset=>{await page.evaluate(y=>window.scrollTo(0,y),top-offset);await page.waitForTimeout(400);};
+ const opacity=()=>words.evaluateAll(els=>els.map(el=>Number(getComputedStyle(el).opacity)));
+ await scroll(800);const before=await opacity();
+ await scroll(630);const middle=await opacity();
+ assert.ok(middle[0]>middle.at(-1),'Words should reveal sequentially');
+ await scroll(430);const after=await opacity();assert.ok(after.every(v=>v>0.99));
+ await scroll(800);assert.ok((await opacity()).at(-1)<after.at(-1),'Reverse scrolling should reverse the effect');
+ assert.equal(await title.getAttribute('aria-label'),'Good software starts with understanding people.');
+ await page.emulateMedia({reducedMotion:'reduce'});assert.ok((await opacity()).every(v=>v===1));
+ await page.setViewportSize({width:390,height:844});await title.scrollIntoViewIfNeeded();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.ok(await page.locator('p[data-word-reveal]').count() >= 19);
+ assert.equal(await page.locator('#about p[data-word-reveal] strong').count(),4);
+ const paragraph=page.locator('#about p[data-word-reveal]').first();
+ assert.ok((await paragraph.textContent()).includes('Computer Science graduate'));
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ const paragraphTop=await paragraph.evaluate(el=>el.getBoundingClientRect().top+scrollY);
+ await page.evaluate(y=>window.scrollTo(0,y),paragraphTop-720);await page.waitForTimeout(400);
+ const lastWord=paragraph.locator('span[style]').last();
+ const dim=await lastWord.evaluate(el=>Number(getComputedStyle(el).opacity));
+ await page.evaluate(y=>window.scrollTo(0,y),paragraphTop-350);await page.waitForTimeout(400);
+ assert.ok(await lastWord.evaluate(el=>Number(getComputedStyle(el).opacity))>dim);
+ assert.deepEqual(errors,[]);console.log('PASS: word sequence, full reveal, reverse scroll, accessible heading, reduced motion, mobile, hydration.');
+} finally {await browser.close();}

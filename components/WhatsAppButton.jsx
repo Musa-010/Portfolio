@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./WhatsAppButton.module.css";
 
-const WHATSAPP_URL =
-  "https://wa.me/923003517808?text=Hi%20Musa%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk%20about%20a%20project.";
+import { SITE } from "@/lib/site";
 
 export default function WhatsAppButton() {
   const [visible, setVisible] = useState(false);
@@ -32,7 +31,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href={WHATSAPP_URL}
+      href={SITE.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
       className={`${styles.button} ${visible ? styles.visible : ""}`}

@@ -1,85 +1,96 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
+import { FlowButton } from "@/components/ui/flow-button";
+import ThemeSelect from "./ThemeSelect";
 import { SITE } from "@/lib/site";
 import styles from "./Navbar.module.css";
-
 const LINKS = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
+  { href: "#journey", label: "Background" },
   { href: "#contact", label: "Contact" },
 ];
-
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
+  const button = useRef(null);
+  const nav = useRef(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  /* lock body scroll while the mobile menu is open */
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const links = Array.from(nav.current.querySelectorAll("a"));
+    links[0]?.focus();
+    const keydown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+      if (event.key === "Tab") {
+        const focusable = [...links, ...nav.current.parentElement.querySelectorAll("[data-theme-select] button"), button.current];
+        const index = focusable.indexOf(document.activeElement);
+        event.preventDefault();
+        focusable[
+          (index + (event.shiftKey ? -1 : 1) + focusable.length) %
+            focusable.length
+        ]?.focus();
+      }
+    };
+    const media = window.matchMedia("(min-width: 1101px)");
+    const resize = () => {
+      if (media.matches) setOpen(false);
+    };
+    media.addEventListener("change", resize);
+    document.addEventListener("keydown", keydown);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", keydown);
+      media.removeEventListener("change", resize);
     };
   }, [open]);
-
   const close = () => setOpen(false);
-
   return (
-    <header
-      className={`${styles.nav} ${scrolled ? styles.navScrolled : ""} ${
-        open ? styles.navOpen : ""
-      }`}
-    >
-      <a href="#top" className={styles.logo} onClick={close}>
-        MK<span className={styles.logoDot}>.</span>
+    <header className={styles.nav}>
+      <a
+        href="#top"
+        className={styles.logo}
+        onClick={close}
+        aria-label="Musa Khan home"
+      >
+        musa khan<span className={styles.logoDot}>.</span>
       </a>
-
-      <nav className={`${styles.links} ${open ? styles.linksOpen : ""}`}>
+      <nav
+        ref={nav}
+        id="site-navigation"
+        aria-label="Main navigation"
+        className={`${styles.links} ${open ? styles.linksOpen : ""}`}
+      >
         {LINKS.map((link) => (
-          <a
+          <RandomLetterSwap
+            label={link.label}
+            staggerDuration={0.025}
+            transition={{ duration: 0.6, type: "spring", bounce: 0.15 }}
             key={link.href}
             href={link.href}
-            className={styles.link}
             onClick={close}
-          >
-            {link.label}
-          </a>
+            className={styles.link}
+          />
         ))}
-        <a
-          href={SITE.resume}
-          download
-          className={styles.resume}
-          onClick={close}
-        >
-          Résumé
-        </a>
-        <a
-          href="mailto:musaktanoli@gmail.com"
-          className={styles.cta}
-          onClick={close}
-        >
-          Hire Me
-        </a>
+        <FlowButton href={SITE.resume} download onClick={close} className={styles.resume} text="Résumé" />
       </nav>
-
+      <ThemeSelect />
       <button
-        type="button"
+        ref={button}
         className={styles.burger}
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
+        aria-controls="site-navigation"
+        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => setOpen(!open)}
       >
-        <span className={styles.burgerLine} />
-        <span className={styles.burgerLine} />
+        {open ? "Close" : "Menu"}
+        <span aria-hidden="true">{open ? "×" : "="}</span>
       </button>
     </header>
   );

@@ -1,0 +1,4 @@
+.word { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .word { opacity: 1 !important; }
+}

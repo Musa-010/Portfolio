@@ -1,0 +1,21 @@
+.scanner {
+  position: relative;
+  display: inline-block;
+  white-space: pre-line;
+  max-width: 100%;
+}
+.beam {
+  pointer-events: none;
+  position: absolute;
+  top: -0.04em;
+  bottom: -0.04em;
+  width: 1px;
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanner {
+    background-image: none !important;
+    color: var(--ink) !important;
+  }
+  .beam { display: none; }
+}

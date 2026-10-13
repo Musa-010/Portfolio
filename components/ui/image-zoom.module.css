@@ -1,0 +1,15 @@
+.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: zoom-in;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 350ms cubic-bezier(.22, 1, .36, 1);
+}
+.zoom[aria-pressed="true"] { transform: scale(1.08); cursor: zoom-out; }
+.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 12px; }
+@media (prefers-reduced-motion: reduce) { .zoom { transition: none; } }

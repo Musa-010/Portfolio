@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+try {
+ const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://localhost:3000');
+ const resume=page.getByRole('link',{name:'Résumé',exact:true});
+ assert.notEqual(await resume.getAttribute('download'),null);
+ await resume.focus();
+ assert.equal(await resume.evaluate(el=>getComputedStyle(el).borderRadius),'12px');
+ const contact=page.getByRole('link',{name:'Get In Touch',exact:true});
+ assert.match(await contact.getAttribute('href'),/^mailto:/);
+ await contact.scrollIntoViewIfNeeded();await contact.focus();
+ assert.equal(await contact.locator('svg').count(),2);
+ assert.equal(await contact.evaluate(el=>getComputedStyle(el).color),'rgb(41, 43, 41)');
+ const cv=page.getByRole('link',{name:'Download CV',exact:true});
+ assert.equal(await cv.getAttribute('href'),await resume.getAttribute('href'));
+ assert.equal((await page.request.get(new URL(await cv.getAttribute('href'),page.url()).href)).status(),200);
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await contact.hover(); await page.waitForTimeout(900);
+ await page.screenshot({path:'/tmp/flow-buttons.png'});
+ assert.equal(await contact.evaluate(el=>getComputedStyle(el).borderRadius),'12px');
+ await page.setViewportSize({width:390,height:844});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await page.getByRole('button',{name:'Open menu'}).click();
+ assert.equal(await resume.isVisible(),true);
+ await page.keyboard.press('Escape');
+ assert.deepEqual(errors,[]);
+ console.log('PASS: link destinations, CV response, hover/focus, mobile menu and no runtime errors.');
+} finally {await browser.close();}

@@ -1,4 +1,4 @@
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -8,21 +8,14 @@ const manrope = Manrope({
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
-});
-
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Musa Khan — Flutter Developer & Automation Engineer",
+    default: "Musa Khan | Flutter Developer & AI Automation Engineer",
     template: "%s | Musa Khan",
   },
   description:
-    "Musa Khan is a Flutter developer and automation engineer from Pakistan building cross-platform mobile apps, n8n automation workflows, and AI-powered products. Available for freelance and full-time work.",
+    "Flutter developer and AI automation engineer based in Pakistan. Building mobile apps and n8n workflows for local and international clients.",
   keywords: [
     "Musa Khan",
     "Flutter developer",
@@ -42,24 +35,24 @@ export const metadata = {
     type: "website",
     url: SITE.url,
     siteName: "Musa Khan — Portfolio",
-    title: "Musa Khan — Flutter Developer & Automation Engineer",
+    title: "Musa Khan | Flutter Developer & AI Automation Engineer",
     description:
       "Cross-platform mobile apps and AI-powered automation workflows. Available for freelance and full-time work.",
     images: [
       {
-        url: "/images/portrait.jpg",
-        width: 900,
-        height: 506,
-        alt: "Musa Khan — Flutter Developer & Automation Engineer",
+        url: "/images/musa-khan-portrait-new.jpg",
+        width: 1495,
+        height: 2048,
+        alt: "Musa Khan | Flutter Developer & AI Automation Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Musa Khan — Flutter Developer & Automation Engineer",
+    title: "Musa Khan | Flutter Developer & AI Automation Engineer",
     description:
       "Cross-platform mobile apps and AI-powered automation workflows.",
-    images: ["/images/portrait.jpg"],
+    images: ["/images/musa-khan-portrait-new.jpg"],
   },
   robots: {
     index: true,
@@ -72,11 +65,15 @@ const personJsonLd = {
   "@type": "Person",
   name: "Musa Khan",
   url: SITE.url,
-  image: `${SITE.url}/images/portrait.jpg`,
-  jobTitle: "Flutter Developer & Automation Engineer",
+  image: `${SITE.url}/images/musa-khan-portrait-new.jpg`,
+  jobTitle: "Flutter Developer & AI Automation Engineer",
   email: `mailto:${SITE.email}`,
   telephone: SITE.phone,
   sameAs: [SITE.github, SITE.linkedin],
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "PK",
+  },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "COMSATS University Islamabad",
@@ -94,8 +91,15 @@ const personJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${playfair.variable}`}>
+    <html lang="en" className={manrope.variable} suppressHydrationWarning>
+      <head>
+        {/* Apply only the theme attribute before paint; the rest of the tree hydrates normally. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var t='system';try{t=localStorage.getItem('portfolio-theme')||'system'}catch(e){}document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()` }} />
+      </head>
       <body>
+        <a href="#projects" className="skip-link">
+          Skip to projects
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

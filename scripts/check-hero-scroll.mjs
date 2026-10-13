@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('console',m=>{if(m.type()==='error' && /hydrat/i.test(m.text()))errors.push(m.text());});
+const scale=()=>page.locator('video').evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a);
+try {
+  await page.goto(process.env.PORTFOLIO_URL || 'http://localhost:3000');
+  await page.waitForFunction(()=>document.querySelector('h1 [aria-hidden]'));
+  await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);});
+  const before=await scale();
+  await page.evaluate(()=>window.scrollTo(0,350));
+  await page.waitForTimeout(900);
+  assert.ok(await scale()>before,'Video should push in with scroll');
+  await page.screenshot({path:'/tmp/hero-scroll-desktop.png'});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.waitForTimeout(900);
+  assert.ok(Math.abs(await scale()-1)<0.005,'Reverse scroll should restore video scale');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForTimeout(200);
+  await page.evaluate(()=>window.scrollTo(0,350));
+  await page.waitForTimeout(200);
+  assert.equal(await scale(),1,'Reduced motion should remove scroll transforms');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('video').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  assert.ok(await scale()>=1 && await scale()<=1.046,'Mobile zoom should be restrained');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  assert.deepEqual(errors,[]);
+  console.log('PASS: scroll animation, reverse scroll, reduced motion, mobile scale/overflow and hydration.');
+} finally {await browser.close();}

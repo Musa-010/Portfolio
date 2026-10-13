@@ -1,0 +1,118 @@
+.section {
+  max-width: 1440px;
+  padding: 100px 6vw;
+  margin: auto;
+}
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 50px;
+  margin-bottom: 38px;
+}
+.label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.heading h2 {
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+.description {
+  max-width: 380px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+  padding-bottom: 4px;
+}
+.frame {
+  height: 720px;
+  background: var(--dark);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+.loading {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  font-size: 13px;
+  color: var(--paper);
+}
+.explore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 22px;
+  font-size: 12px;
+}
+.explore > span {
+  color: var(--muted);
+}
+.stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stations button {
+  padding: 10px 16px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.stations button:hover,
+.stations button[aria-pressed="true"] {
+  background: var(--secondary);
+  border-color: var(--accent);
+}
+.stations button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.credit {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 20px;
+  line-height: 1.7;
+}
+.credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .section {
+    padding: 70px 6vw;
+  }
+  .heading {
+    display: block;
+  }
+  .description {
+    margin-top: 24px;
+  }
+  .frame {
+    height: 600px;
+  }
+  .explore {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .stations {
+    gap: 6px;
+  }
+  .stations button {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 360px) {
+  .frame {
+    height: 560px;
+  }
+}

@@ -1,0 +1,60 @@
+.switcher {
+  --option-width: 40px;
+  --option-height: 40px;
+  position: relative;
+  z-index: 102;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.option {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--option-width);
+  height: var(--option-height);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.option:hover { color: var(--ink); }
+.option[aria-pressed="true"] {
+  color: var(--ink);
+
+}
+.option:focus-visible { outline-offset: 2px; }
+@media (max-width: 400px) {
+  .switcher { --option-width: 34px; --option-height: 38px; }
+}
+
+.indicator {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: var(--option-width);
+  height: var(--option-height);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--secondary);
+  pointer-events: none;
+  transform: translateX(0);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease, border-color 250ms ease;
+}
+.switcher[data-selected="light"] .indicator { transform: translateX(100%); }
+.switcher[data-selected="dark"] .indicator { transform: translateX(200%); }
+.option svg { transform: scale(0.88) rotate(-8deg); transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+.option[aria-pressed="true"] svg { transform: scale(1) rotate(0); }
+.option:active svg { transform: scale(0.82); }
+@media (prefers-reduced-motion: reduce) {
+  .indicator, .option, .option svg { transition: none; }
+  .option svg, .option:active svg { transform: none; }
+}

@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+try {
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error' && /hydrat/i.test(m.text()))errors.push(m.text());});
+ await page.goto('http://localhost:3000');
+ await page.waitForFunction(()=>document.querySelector('h1 [aria-hidden]'));
+ const nav=page.getByRole('navigation',{name:'Main navigation'});
+ const link=nav.getByRole('link',{name:'About',exact:true});
+ assert.equal(await link.getAttribute('href'),'#about');
+ const letter=link.locator('span').nth(2);
+ const before=await link.boundingBox();
+ await link.hover();await page.waitForTimeout(1000);
+ assert.ok(await letter.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).m42)<-5);
+ assert.equal((await link.boundingBox()).width,before.width);
+ await page.mouse.move(0,200);await link.focus();await page.waitForTimeout(900);
+ assert.ok(await letter.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).m42)<-5);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await letter.evaluate(el=>getComputedStyle(el).transform),'none');
+ await page.setViewportSize({width:390,height:844});
+ await page.getByRole('button',{name:'Open menu'}).click();
+ await nav.getByRole('link',{name:'Contact',exact:true}).click();
+ assert.equal(await page.getByRole('button',{name:'Open menu'}).getAttribute('aria-expanded'),'false');
+ assert.equal(new URL(page.url()).hash,'#contact');
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.deepEqual(errors,[]);
+ console.log('PASS: hover and keyboard swap, stable width, reduced motion, mobile navigation, hydration.');
+} finally {await browser.close();}
